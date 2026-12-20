@@ -4,37 +4,248 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StayVaani</title>
-<meta name="description" content="StayVaani answers your Airbnb guests on WhatsApp, even while you sleep. Launching soon.">
+<meta name="description" content="StayVaani runs your homestay or Airbnb on WhatsApp: a group for every booking, replies to guests at any hour, reminders, calendar and guest ID checks. From ₹999 a month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#FAF8F6; --fg:#171310; --primary:#D6294E; --muted:#6B615C; }
-  * { margin:0; box-sizing:border-box; }
-  body {
-    min-height:100vh; display:grid; place-items:center; padding:2rem;
-    background:var(--bg); color:var(--fg);
-    font-family:Manrope, system-ui, sans-serif; text-align:center;
+  :root {
+    --bg:#FAF8F6; --fg:#171310; --primary:#D6294E; --muted:#6B615C;
+    --line:#E7E1DC; --panel:#FFFFFF; --chat:#EFE9E3; --bubble-in:#FFFFFF; --bubble-out:#FBE3E8;
   }
-  h1 {
-    font-family:"DM Serif Display", Georgia, serif; font-weight:400;
-    font-size:clamp(3.5rem, 13vw, 8rem); line-height:1; letter-spacing:-0.02em;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#121010; --fg:#F8F4F1; --primary:#FF7A90; --muted:#A99E97;
+      --line:#2B2523; --panel:#1A1716; --chat:#1E1A19; --bubble-in:#2A2422; --bubble-out:#3A2128;
+    }
   }
-  p { margin-top:1.25rem; font-size:clamp(1.05rem, 2.6vw, 1.3rem); color:var(--muted); max-width:30ch; margin-inline:auto; line-height:1.5; }
-  .status { display:inline-flex; align-items:center; gap:.55rem; margin-top:2.5rem; font-weight:600; font-size:.95rem; color:var(--fg); }
-  .dot { width:.55rem; height:.55rem; border-radius:50%; background:var(--primary); animation:pulse 1.8s ease-in-out infinite; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { background:var(--bg); color:var(--fg); font-family:Manrope, system-ui, sans-serif; font-size:1.0625rem; line-height:1.6; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--primary); outline-offset:3px; border-radius:4px; }
+  .wrap { max-width:68rem; margin:0 auto; padding:0 1.5rem; }
+  h1, h2 { font-family:"DM Serif Display", Georgia, serif; font-weight:400; letter-spacing:-0.01em; }
+  h2 { font-size:clamp(2rem, 4.5vw, 2.75rem); line-height:1.1; }
+  .lede { color:var(--muted); max-width:36rem; }
+  h2 + .lede { margin-top:1rem; }
+
+  nav { display:flex; align-items:center; justify-content:space-between; padding:1.25rem 0; }
+  .brand { font-family:"DM Serif Display", Georgia, serif; font-size:1.5rem; text-decoration:none; }
+  nav ul { display:flex; gap:1.5rem; list-style:none; font-weight:600; font-size:.95rem; }
+  nav ul a { text-decoration:none; color:var(--muted); }
+  nav ul a:hover { color:var(--fg); }
+  @media (max-width:600px) { nav ul { display:none; } }
+
+  .btn { display:inline-block; background:var(--primary); color:#fff; font-weight:700; text-decoration:none; padding:.85rem 1.4rem; border-radius:999px; }
+  @media (prefers-color-scheme: dark) { .btn { color:#121010; } }
+  .btn:hover { filter:brightness(1.07); }
+  .btn-quiet { font-weight:600; color:var(--muted); text-underline-offset:3px; }
+
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:3rem; align-items:center; padding:3.5rem 0 5rem; }
+  .hero h1 { font-size:clamp(2.75rem, 6.5vw, 4.75rem); line-height:1.02; }
+  .hero .lede { margin-top:1.25rem; font-size:1.15rem; }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:2rem; }
+  .status { display:inline-flex; align-items:center; gap:.5rem; margin-top:1.75rem; font-weight:600; font-size:.9rem; color:var(--muted); }
+  .dot { width:.5rem; height:.5rem; border-radius:50%; background:var(--primary); animation:pulse 1.8s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity:.3; } }
   @media (prefers-reduced-motion: reduce) { .dot { animation:none; } }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#121010; --fg:#F8F4F1; --primary:#FF7A90; --muted:#A99E97; }
-  }
+  @media (max-width:860px) { .hero { grid-template-columns:1fr; padding-top:1.5rem; } }
+
+  .phone { background:var(--chat); border:1px solid var(--line); border-radius:28px; padding:1rem; max-width:24rem; width:100%; justify-self:center; }
+  .chat-head { display:flex; align-items:center; gap:.7rem; padding:.4rem .4rem .9rem; border-bottom:1px solid var(--line); }
+  .avatar { width:2.3rem; height:2.3rem; border-radius:50%; background:var(--primary); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.85rem; }
+  .chat-head b { display:block; font-size:.92rem; }
+  .chat-head small { color:var(--muted); font-size:.78rem; }
+  .msgs { display:flex; flex-direction:column; gap:.6rem; padding:1rem .2rem .3rem; }
+  .msg { max-width:85%; padding:.6rem .8rem .45rem; border-radius:14px; font-size:.9rem; line-height:1.45; }
+  .msg small { display:block; text-align:right; color:var(--muted); font-size:.7rem; margin-top:.2rem; }
+  .in { background:var(--bubble-in); align-self:flex-start; border-top-left-radius:4px; }
+  .out { background:var(--bubble-out); align-self:flex-end; border-top-right-radius:4px; }
+  .who { display:block; font-weight:700; font-size:.75rem; color:var(--primary); margin-bottom:.1rem; }
+  .day { align-self:center; font-size:.72rem; color:var(--muted); background:var(--bubble-in); padding:.15rem .6rem; border-radius:999px; }
+
+  section { padding:5rem 0; border-top:1px solid var(--line); }
+
+  .features { display:grid; grid-template-columns:repeat(auto-fit, minmax(17rem, 1fr)); gap:2.25rem 3rem; margin-top:3rem; }
+  .features h3, .steps h3 { font-size:1.08rem; font-weight:700; }
+  .features p, .steps p { color:var(--muted); margin-top:.35rem; }
+
+  .steps { list-style:none; counter-reset:s; display:grid; grid-template-columns:repeat(auto-fit, minmax(15rem, 1fr)); gap:2.5rem; margin-top:3rem; }
+  .steps li { counter-increment:s; }
+  .steps li::before { content:counter(s); display:block; font-family:"DM Serif Display", Georgia, serif; font-size:3rem; line-height:1; color:var(--primary); margin-bottom:.6rem; }
+
+  .plans { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:3rem; align-items:start; }
+  @media (max-width:760px) { .plans { grid-template-columns:1fr; } }
+  .plan { border:1px solid var(--line); border-radius:20px; padding:2rem; background:var(--panel); }
+  .plan.main { border:2px solid var(--primary); }
+  .plan h3 { font-size:1.3rem; font-weight:700; }
+  .plan .for { color:var(--muted); font-size:.95rem; }
+  .price { margin-top:1.25rem; font-family:"DM Serif Display", Georgia, serif; font-size:3.25rem; line-height:1; }
+  .price span { font-family:Manrope, sans-serif; font-size:1rem; color:var(--muted); }
+  .yearly { color:var(--muted); font-size:.92rem; margin-top:.4rem; }
+  .plan ul { list-style:none; margin-top:1.5rem; display:grid; gap:.55rem; }
+  .plan li { padding-left:1.6rem; position:relative; }
+  .plan li::before { content:""; position:absolute; left:0; top:.55em; width:.85rem; height:.45rem; border-left:2px solid var(--primary); border-bottom:2px solid var(--primary); transform:rotate(-45deg); }
+  .plan li.no { color:var(--muted); }
+  .plan li.no::before { border:0; height:2px; top:.8em; background:var(--muted); transform:none; width:.7rem; }
+  .plan .btn { margin-top:1.75rem; }
+  .price-notes { margin-top:2rem; color:var(--muted); display:grid; gap:.3rem; }
+  .price-notes b { color:var(--fg); }
+
+  .faq { margin-top:2.5rem; max-width:46rem; }
+  details { border-bottom:1px solid var(--line); padding:1.1rem 0; }
+  summary { cursor:pointer; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:1rem; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--primary); font-size:1.3rem; line-height:1; }
+  details[open] summary::after { content:"–"; }
+  details p { color:var(--muted); margin-top:.6rem; }
+
+  .cta { text-align:center; padding:6rem 0; }
+  .cta h2 { font-size:clamp(2.25rem, 5vw, 3.25rem); }
+  .cta .lede { margin:1rem auto 2rem; }
+
+  footer { border-top:1px solid var(--line); padding:2rem 0 2.5rem; color:var(--muted); font-size:.9rem; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
 </style>
 </head>
 <body>
-  <main>
-    <h1>StayVaani</h1>
-    <p>Your Airbnb guests get answers on WhatsApp, even while you sleep.</p>
-    <div class="status"><span class="dot" aria-hidden="true"></span>Being built. Launching soon.</div>
-  </main>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="#">StayVaani</a>
+    <ul>
+      <li><a href="#features">What it does</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Your guests get answers on WhatsApp, even while you sleep.</h1>
+      <p class="lede">StayVaani makes a WhatsApp group for every booking, replies to guests at 2 AM, sends check-in reminders and keeps every home's calendar in one place. Built by a host who runs 7 homes on it every day.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:hello@stayvaani.in?subject=StayVaani%20free%20trial">Start your 14-day free trial</a>
+        <a class="btn-quiet" href="#pricing">See pricing</a>
+      </div>
+      <div class="status"><span class="dot" aria-hidden="true"></span>Now onboarding our first hosts</div>
+    </div>
+
+    <div class="phone" role="img" aria-label="Example WhatsApp booking group where StayVaani answers a guest at 2:14 AM with the gate code and Wi-Fi details">
+      <div class="chat-head">
+        <div class="avatar" aria-hidden="true">HC</div>
+        <div><b>Hill Cottage · 14–16 Feb</b><small>Guest, Host, StayVaani</small></div>
+      </div>
+      <div class="msgs" aria-hidden="true">
+        <span class="day">Today</span>
+        <div class="msg in"><span class="who">Rohan (guest)</span>Hi, we just reached but the gate is locked. What's the code?<small>2:14 AM</small></div>
+        <div class="msg out"><span class="who">StayVaani</span>Welcome, Rohan! The gate code is 4821. The key is in the lockbox on the left wall, same code. Wi-Fi is HillCottage, password on the fridge.<small>2:14 AM</small></div>
+        <div class="msg in"><span class="who">Rohan (guest)</span>Got in. Thank you!<small>2:16 AM</small></div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything a host does on the phone, done for you</h2>
+    <p class="lede">Made for Indian Airbnb and homestay hosts with 1 to 5 homes.</p>
+    <div class="features">
+      <div><h3>A WhatsApp group per booking</h3><p>Each new booking gets its own group with the guest, you and your cohost. No more lost chats.</p></div>
+      <div><h3>Replies at any hour</h3><p>Questions about directions, Wi-Fi, check-in time or parking get answered from your house rules, in seconds.</p></div>
+      <div><h3>Reminders that send themselves</h3><p>Check-in details the day before, a checkout note on the last morning, and any message you schedule.</p></div>
+      <div><h3>Guest ID check at check-in</h3><p>Guests share their government ID before arrival, so you know who is coming.</p></div>
+      <div><h3>One calendar for every home</h3><p>Syncs with your Airbnb calendar, so you see all bookings and free dates in one place.</p></div>
+      <div><h3>Your own booking page</h3><p>Repeat guests book you directly and pay by UPI, without the platform fee.</p></div>
+      <div><h3>Cleaners and cohosts in the loop</h3><p>Your cleaner hears when a room needs turning over. Your cohost sees every conversation.</p></div>
+      <div><h3>Income and expenses</h3><p>See what each home earned and spent this month, without a spreadsheet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Live in a day</h2>
+    <ol class="steps">
+      <li><h3>Tell us about your homes</h3><p>Send your Airbnb links and house rules. We set everything up for you.</p></li>
+      <li><h3>Link a spare WhatsApp number</h3><p>Scan one QR code, like WhatsApp Web. Use a spare SIM, not your personal number.</p></li>
+      <li><h3>Your next booking runs itself</h3><p>The group, the welcome, the reminders and the replies start on their own. You step in only when you want to.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Simple monthly pricing</h2>
+    <p class="lede">Try the full Host plan free for 14 days. No card needed. Cancel any time.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Lite</h3>
+        <p class="for">For getting organised on WhatsApp</p>
+        <p class="price">₹999<span> / month</span></p>
+        <p class="yearly">or ₹9,990 a year, 2 months free</p>
+        <ul>
+          <li>A WhatsApp group per booking</li>
+          <li>Automatic reminders</li>
+          <li>Scheduled messages</li>
+          <li>Calendar synced with Airbnb</li>
+          <li class="no">Replies at any hour</li>
+          <li class="no">Direct booking page</li>
+        </ul>
+        <a class="btn" href="mailto:hello@stayvaani.in?subject=StayVaani%20Lite%20trial">Start free trial</a>
+      </div>
+      <div class="plan main">
+        <h3>Host</h3>
+        <p class="for">For hosts who want their nights back</p>
+        <p class="price">₹1,499<span> / month</span></p>
+        <p class="yearly">or ₹14,990 a year, 2 months free</p>
+        <ul>
+          <li>Everything in Lite</li>
+          <li>Replies to guests at any hour</li>
+          <li>Guest ID check at check-in</li>
+          <li>Your own booking page with UPI</li>
+          <li>Cleaner and cohost updates</li>
+          <li>Income and expense tracking</li>
+        </ul>
+        <a class="btn" href="mailto:hello@stayvaani.in?subject=StayVaani%20Host%20trial">Start free trial</a>
+      </div>
+    </div>
+    <div class="price-notes">
+      <p><b>More than one home?</b> Add ₹499 a month for each extra home, up to 5.</p>
+      <p><b>6 or more homes?</b> Write to us for a price.</p>
+      <p>Prices include server and setup. No other fees.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions hosts ask</h2>
+    <div class="faq">
+      <details><summary>Do I need a new phone number?</summary><p>Yes. Use a spare SIM for StayVaani's WhatsApp line, not your personal number. Guests message that number, and you stay in every group from your own phone.</p></details>
+      <details><summary>Does it work with Airbnb and direct guests?</summary><p>It syncs with your Airbnb calendar and works for any guest you have a phone number for, including direct and repeat guests.</p></details>
+      <details><summary>What if a guest asks something it doesn't know?</summary><p>It tells the guest you'll reply soon and alerts you straight away. It never makes up an answer.</p></details>
+      <details><summary>Do I have to set it up myself?</summary><p>No. We set up your homes, house rules and messages with you on a call. Most hosts are live the same day.</p></details>
+      <details><summary>How do I pay?</summary><p>By UPI, monthly or yearly. There is no lock-in, and you can cancel before your next month.</p></details>
+      <details><summary>Is my guests' data safe?</summary><p>Every host gets their own separate setup. Your bookings and guest details are never shared with anyone.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Get your nights back</h2>
+    <p class="lede">Start with 14 days free. We'll set up your first home with you.</p>
+    <a class="btn" href="mailto:hello@stayvaani.in?subject=StayVaani%20free%20trial">Start your free trial</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 StayVaani · Mangaluru, India</span>
+    <a href="mailto:hello@stayvaani.in">hello@stayvaani.in</a>
+  </div>
+</footer>
 </body>
 </html>
