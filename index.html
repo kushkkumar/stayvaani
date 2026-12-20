@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayVaani</title>
+<meta name="description" content="StayVaani answers your Airbnb guests on WhatsApp, even while you sleep. Launching soon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#FAF8F6; --fg:#171310; --primary:#D6294E; --muted:#6B615C; }
+  * { margin:0; box-sizing:border-box; }
+  body {
+    min-height:100vh; display:grid; place-items:center; padding:2rem;
+    background:var(--bg); color:var(--fg);
+    font-family:Manrope, system-ui, sans-serif; text-align:center;
+  }
+  h1 {
+    font-family:"DM Serif Display", Georgia, serif; font-weight:400;
+    font-size:clamp(3.5rem, 13vw, 8rem); line-height:1; letter-spacing:-0.02em;
+  }
+  p { margin-top:1.25rem; font-size:clamp(1.05rem, 2.6vw, 1.3rem); color:var(--muted); max-width:30ch; margin-inline:auto; line-height:1.5; }
+  .status { display:inline-flex; align-items:center; gap:.55rem; margin-top:2.5rem; font-weight:600; font-size:.95rem; color:var(--fg); }
+  .dot { width:.55rem; height:.55rem; border-radius:50%; background:var(--primary); animation:pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.3; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation:none; } }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121010; --fg:#F8F4F1; --primary:#FF7A90; --muted:#A99E97; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <h1>StayVaani</h1>
+    <p>Your Airbnb guests get answers on WhatsApp, even while you sleep.</p>
+    <div class="status"><span class="dot" aria-hidden="true"></span>Being built. Launching soon.</div>
+  </main>
+</body>
+</html>
