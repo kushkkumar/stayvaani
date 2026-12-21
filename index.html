@@ -133,6 +133,14 @@
   .more ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(4, 1fr); gap:2.5rem; margin-top:3rem; border-top:1px solid var(--line); padding-top:2rem; }
   .more p { color:var(--muted); font-size:1rem; margin-top:.4rem; }
 
+  /* all features */
+  .all { padding-top:8rem; }
+  .all .lede { margin-top:1rem; }
+  .groups { display:grid; grid-template-columns:repeat(3, 1fr); gap:3rem 2.5rem; margin-top:3rem; border-top:1px solid var(--line); padding-top:2.5rem; }
+  .groups ul { list-style:none; padding:0; margin-top:.9rem; display:grid; gap:.5rem; font-size:.98rem; color:var(--muted); }
+  .groups li { padding-left:1.1rem; position:relative; }
+  .groups li::before { content:""; position:absolute; left:0; top:.65rem; width:.35rem; height:.35rem; border-radius:50%; background:var(--rose); }
+
   /* pricing */
   .pricing { padding-top:8rem; }
   .pricing .top { display:flex; flex-wrap:wrap; gap:1.5rem 3rem; align-items:end; justify-content:space-between; }
@@ -199,6 +207,7 @@
     .plans { grid-template-columns:1fr; }
     .plan, .plan + .plan { padding:2.2rem 0 2.5rem; border-left:0; border-bottom:1px solid var(--line); }
     .faq { grid-template-columns:1fr; gap:2rem; }
+    .groups { grid-template-columns:1fr 1fr; }
   }
   @media (max-width: 560px) {
     .nav nav a:not(.pill) { display:none; }
@@ -206,6 +215,7 @@
     .stage { border-radius:1.5rem; padding-top:2.5rem; margin-top:3rem; }
     .panel { padding:2rem 1rem; border-radius:1.5rem; }
     .more ul { grid-template-columns:1fr; gap:1.6rem; }
+    .groups { grid-template-columns:1fr; gap:2.2rem; }
     .lane { grid-template-columns:4.6rem repeat(14, 1fr); }
     footer .wrap { flex-direction:column; }
   }
@@ -223,6 +233,7 @@
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">SV</span>StayVaani</a>
     <nav aria-label="Main">
       <a href="#how">How it works</a>
+      <a href="#features">All features</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">Questions</a>
       <a class="pill" href="https://ig.me/m/stayvaani" data-goatcounter-click="cta-nav">Try it free</a>
@@ -321,6 +332,22 @@
       <li><h3>Cleaners kept in the loop</h3><p>They hear when a home needs turning over, without you calling.</p></li>
       <li><h3>Income and expenses</h3><p>What each home earns and spends, every month, without a spreadsheet.</p></li>
     </ul>
+  </section>
+
+  <section class="all wrap" id="features">
+    <h2>Everything StayVaani does.</h2>
+    <p class="lede">The full list. Your plan decides which of these you get.</p>
+    <div class="groups">
+      <div><h3>Guest chat on WhatsApp</h3><ul><li>A group for every booking, made automatically</li><li>Welcome message the moment the group opens</li><li>Replies at any hour from your own house rules</li><li>Remembers the whole conversation</li><li>Sends anything it doesn't know to you, with an alert</li><li>Suggested replies you can send with one tap</li><li>One inbox for every guest, with unread and needs-reply filters</li><li>Reply from your own WhatsApp number</li><li>Pick which number each home's messages go from</li><li>Pause automatic messages for any one booking</li></ul></div>
+      <div><h3>Reminders and scheduled messages</h3><ul><li>Ready-made messages before arrival, on check-in day and at checkout</li><li>Your own messages, timed from booking, check-in or checkout</li><li>Daily messages during a stay, or on one set date</li><li>Fill in guest name, times, nights and guest count automatically</li><li>Cleaner messages in the cleaner's own language</li><li>A daily list of guests to ask for a review</li></ul></div>
+      <div><h3>Guest welcome guide</h3><ul><li>A web guide for every stay: house rules, local spots, map and checkout list</li><li>Wi-Fi by QR code</li><li>Emergency contacts</li><li>Guests can ask for a room clean during their stay</li><li>Feedback and rating after checkout</li><li>Guest ID before arrival</li><li>Form C details for foreign guests, ready for FRRO</li></ul></div>
+      <div><h3>Calendar and bookings</h3><ul><li>Synced with Airbnb for every home</li><li>Month and timeline views, one colour per home</li><li>Today and tomorrow at a glance: arrivals, stays and checkouts</li><li>See which homes are empty tomorrow</li><li>Early check-in requests</li><li>Import past bookings from Airbnb</li></ul></div>
+      <div><h3>Direct bookings</h3><ul><li>A public page with all your homes, photos and amenities</li><li>Guests search by dates and see only free homes</li><li>A chat on your page that answers guest questions</li><li>Your own booking page with UPI payment</li><li>Weekday and weekend rates, minimum and maximum nights</li><li>Security deposit, GST receipt and refunds</li><li>You approve each booking before it's confirmed</li><li>Price suggestions for every home</li><li>See who visits your page and what they look at</li></ul></div>
+      <div><h3>Cleaners and upkeep</h3><ul><li>Cleaner told the evening before every checkout</li><li>Early check-in heads-up so they finish sooner</li><li>Before-clean video and room photos, saved to your Google Drive</li><li>Mark a room clean or flag damage</li><li>Laundry tracking: pickups, bills and linen stock per home</li><li>A shopping list for furnishing each home</li></ul></div>
+      <div><h3>Money</h3><ul><li>Airbnb payouts imported and matched to each stay</li><li>Alerts when a payout is missing</li><li>Income per night, per home, per month</li><li>Expenses with bill photo reading</li><li>Fixed monthly costs logged for you</li><li>Profit split and settle-up with cohosts, paid by UPI QR</li><li>Late checkout and damage charges</li><li>Monthly reports and a tax summary</li><li>A read-only view for investors</li></ul></div>
+      <div><h3>Reviews and ratings</h3><ul><li>Track which guests you've reviewed</li><li>Import the reviews guests leave you</li><li>A reminder the day after checkout</li><li>Superhost progress</li><li>Advice on what to improve for each home</li></ul></div>
+      <div><h3>Team and access</h3><ul><li>Separate logins for host, cohost, helper, cleaner and investor</li><li>Each person sees only what they need</li><li>Alerts on your phone and watch</li><li>An Android app</li><li>Ask an AI assistant about your bookings and earnings</li></ul></div>
+    </div>
   </section>
 
   <section class="pricing wrap" id="pricing">
