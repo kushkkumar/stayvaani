@@ -385,7 +385,7 @@
         <button class="pill" id="cBtn" type="button" data-goatcounter-click="send-custom-plan">Send my plan</button>
       </div>
     </div>
-    <p class="fine">Each extra home is ₹499 a month, up to 5 homes, on every plan. Running 6 or more? We'll price it with you. Setup is free and done by us.</p>
+    <p class="fine">Every plan includes 5 homes. Each home after that is ₹299 a month on Lite and ₹499 on Host. On Custom it is ₹299, or ₹499 once you pick anything only Host has. Setup is free and done by us.</p>
   </section>
 
   <section class="faq wrap" id="faq">
@@ -442,7 +442,7 @@
   else new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: .3 }).observe(chat);
 
   /* pricing */
-  const BASE = 799, EXTRA = 499;
+  const BASE = 799, INCLUDED = 5, EXTRA_LITE = 299, EXTRA_HOST = 499, MAX_HOMES = 50;
   const F = [ // [name, ₹/month, in Lite]
     ['Replies to guests at any hour', 499, 0], ['Your own booking page with UPI', 249, 0], ['Automatic reminders', 199, 1],
     ['Scheduled messages', 149, 1], ['Guest ID before arrival', 149, 0], ['Cleaner and cohost updates', 149, 0], ['Income and expenses per home', 149, 0],
@@ -452,21 +452,24 @@
   let bill = 1, homes = 1;
   const flash = id => { const el = $(id); el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
   const price = () => {
-    const extra = EXTRA * (homes - 1);
+    const x = Math.max(0, homes - INCLUDED);
     $('hOut').textContent = homes + (homes > 1 ? ' homes' : ' home');
-    $('hMinus').disabled = homes === 1; $('hPlus').disabled = homes === 5;
+    $('hMinus').disabled = homes === 1; $('hPlus').disabled = homes === MAX_HOMES;
     document.querySelectorAll('.price .u').forEach(u => u.textContent = bill === 1 ? ' / month' : ' / year');
-    const set = (plan, monthly) => {
-      $(plan).querySelector('.v').textContent = inr((monthly + extra) * bill);
-      $(plan).querySelector('.per-day').textContent = `About ${inr((monthly + extra) / 30)} a day`;
+    const set = (plan, monthly, each) => {
+      $(plan).querySelector('.v').textContent = inr(monthly * bill);
+      $(plan).querySelector('.per-day').textContent = `About ${inr(monthly / 30)} a day` + (x ? ` · ${x} extra ${x > 1 ? 'homes' : 'home'} at ${inr(each)}` : '');
     };
-    const on = boxes.filter(b => b.checked), c = BASE + on.reduce((s, b) => s + F[b.dataset.i][1], 0);
-    set('pLite', 999); set('pHost', 1499); set('pCustom', c);
+    const on = boxes.filter(b => b.checked), liteOnly = on.every(b => F[b.dataset.i][2]);
+    const eachC = liteOnly ? EXTRA_LITE : EXTRA_HOST;
+    const lite = 999 + EXTRA_LITE * x, host = 1499 + EXTRA_HOST * x;
+    const c = BASE + on.reduce((s, b) => s + F[b.dataset.i][1], 0) + eachC * x;
+    set('pLite', lite, EXTRA_LITE); set('pHost', host, EXTRA_HOST); set('pCustom', c, eachC);
     const n = $('nudge');
     if (!on.length) n.textContent = 'Tick what you want. The price updates as you go.';
-    else if (on.every(b => F[b.dataset.i][2]) && c >= 999) n.innerHTML = 'Lite has all of this for less. <button type="button" data-go="pLite">See Lite</button>';
-    else if (c >= 1499) n.innerHTML = `Host has all of this and more for ${inr((c - 1499) * bill)} less. <button type="button" data-go="pHost">See Host</button>`;
-    else if (c >= 1300) n.textContent = `Just ${inr((1499 - c) * bill)} more gets you everything on Host.`;
+    else if (liteOnly && c >= lite) n.innerHTML = 'Lite has all of this for less. <button type="button" data-go="pLite">See Lite</button>';
+    else if (c >= host) n.innerHTML = `Host has all of this and more for ${inr((c - host) * bill)} less. <button type="button" data-go="pHost">See Host</button>`;
+    else if (c >= host - 200) n.textContent = `Just ${inr((host - c) * bill)} more gets you everything on Host.`;
     else n.textContent = 'You pay only for what you use.';
   };
   $('nudge').onclick = e => e.target.dataset.go && flash(e.target.dataset.go);
@@ -475,7 +478,7 @@
     bill = +b.dataset.bill; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); price();
   });
   $('hMinus').onclick = () => { homes = Math.max(1, homes - 1); price(); };
-  $('hPlus').onclick = () => { homes = Math.min(5, homes + 1); price(); };
+  $('hPlus').onclick = () => { homes = Math.min(MAX_HOMES, homes + 1); price(); };
   $('cBtn').onclick = () => {
     const picked = ['Group per booking and calendar', ...boxes.filter(b => b.checked).map(b => F[b.dataset.i][0])];
     const line = `Hi! I'd like StayVaani Custom: ${picked.join(', ')}. ${homes} home${homes > 1 ? 's' : ''}, ${bill === 1 ? 'monthly' : 'yearly'}, ${$('cPrice').textContent}.`;
