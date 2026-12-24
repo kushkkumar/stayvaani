@@ -1,0 +1,22 @@
+:root{--paper:#FFFFFF;--ink:#1C1719;--muted:#6F6668;--soft:#F7F4F3;--line:#ECE6E5;--rose:#D6294E}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:44rem;margin:0 auto;padding:0 1.25rem}
+header{border-bottom:1px solid var(--line);padding:1rem 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand{font-weight:700;color:var(--ink);text-decoration:none}
+.pill{white-space:nowrap;display:inline-flex;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:.55rem 1.1rem;font-size:.95rem;font-weight:600}
+.pill.rose{background:var(--rose)}
+main{padding:2.5rem 0 3rem}
+.eyebrow{color:var(--muted);font-size:.9rem}
+h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:.4rem 0 1rem}
+h2{font-size:1.35rem;line-height:1.25;margin:2.2rem 0 .6rem}
+p,ol,ul{margin:0 0 1rem}
+ol,ul{padding-left:1.3rem}
+li{margin:.3rem 0}
+.box{background:var(--soft);border-radius:1rem;padding:1.25rem 1.4rem;margin:2rem 0}
+.box p:last-child{margin:0}
+a{color:var(--rose)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+footer a{color:inherit}
